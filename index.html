@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub | Together, we make student life easier</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #080b12;
+            --bg-card: #121826;
+            --primary: #3b82f6; /* Blue */
+            --secondary: #10b981; /* Green */
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --gradient: linear-gradient(135deg, rgba(8,11,18,0.9) 0%, rgba(15,23,42,0.8) 100%);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* --- REUSABLE COMPONENTS --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 100px 0; }
+        
+        .badge {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-outline:hover { background: white; color: var(--bg-dark); }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: 0.3s;
+            background: rgba(8, 11, 18, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: white; text-decoration: none; }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dim); transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1920') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(8, 11, 18, 0.9), rgba(8, 11, 18, 0.7));
+        }
+
+        .hero-content { position: relative; z-index: 10; max-width: 800px; padding: 0 20px; }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 20px; font-weight: 800; }
+        .hero p { font-size: 1.25rem; color: var(--text-dim); margin-bottom: 35px; }
+
+        .hero-btns { display: flex; gap: 15px; justify-content: center; }
+
+        /* --- MARKETPLACE CARDS --- */
+        .section-title { margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-title p { color: var(--text-dim); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); }
+
+        .card-img { width: 100%; height: 220px; object-fit: cover; }
+        .card-body { padding: 20px; }
+        .card-price { font-size: 1.4rem; font-weight: 800; color: var(--secondary); margin-bottom: 10px; }
+        .card-title { font-size: 1.1rem; margin-bottom: 10px; height: 50px; overflow: hidden; }
+
+        .student-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px; }
+        .student-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+        .student-name { font-size: 0.85rem; color: var(--text-dim); }
+        .rating { color: #f1c40f; font-size: 0.8rem; margin-left: auto; }
+
+        /* Comments inside cards */
+        .card-comment {
+            background: rgba(255,255,255,0.03);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            color: var(--text-dim);
+            border-left: 3px solid var(--primary);
+        }
+
+        /* --- SOLD SECTION --- */
+        .sold-badge {
+            background: #ef4444;
+            color: white;
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            border-radius: 4px;
+            position: absolute;
+            top: 15px; left: 15px;
+        }
+        .sold-item { position: relative; opacity: 0.8; filter: grayscale(0.5); }
+
+        /* --- TUTOR & HOUSING SPECIFICS --- */
+        .tutor-card { text-align: center; padding: 30px; }
+        .tutor-card img { width: 100px; height: 100px; border-radius: 50%; margin-bottom: 15px; border: 3px solid var(--primary); padding: 5px; }
+
+        .housing-tag { background: var(--primary); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; margin-right: 5px; }
+
+        /* --- COMMUNITY SECTION --- */
+        .community-section { background: rgba(59, 130, 246, 0.03); border-radius: 30px; padding: 80px 40px; }
+        .testimonial-card { background: var(--bg-card); padding: 30px; border-radius: 20px; position: relative; }
+        .testimonial-card i { font-size: 2rem; color: var(--primary); opacity: 0.3; position: absolute; top: 20px; right: 20px; }
+
+        /* --- CONTACT --- */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        form { display: grid; gap: 15px; }
+        input, textarea {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+        input:focus { border-color: var(--primary); }
+
+        /* --- FOOTER --- */
+        footer { padding: 60px 0; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; }
+        .footer-message { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: 20px; }
+
+        /* --- ANIMATIONS --- */
+        [data-reveal] { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal-active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">Student<span>Hub</span></a>
+            <ul class="nav-links">
+                <li><a href="#books">Books</a></li>
+                <li><a href="#housing">Housing</a></li>
+                <li><a href="#tutors">Tutors</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#community">Community</a></li>
+            </ul>
+            <a href="#contact" class="btn-primary" style="padding: 10px 20px;">Post an Ad</a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="badge">Trusted by 5,000+ Students</span>
+            <h1>Together, we make <br><span style="color:var(--primary)">student life easier</span></h1>
+            <p>The all-in-one marketplace to Buy, Sell, Learn, and Connect with your campus community.</p>
+            <div class="hero-btns">
+                <a href="#books" class="btn-primary">Explore Marketplace</a>
+                <a href="#contact" class="btn-outline">Post an Ad</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. BOOKS SECTION -->
+        <section id="books" class="container section-padding" data-reveal>
+            <div class="section-title">
+                <h2>📚 Academic Books</h2>
+                <p>Save up to 80% on textbooks from fellow students.</p>
+            </div>
+
+            <h3 style="margin-bottom: 25px; color: var(--secondary);">Recently Sold</h3>
+            <div class="grid" style="margin-bottom: 60px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+                <!-- Sold Book 1 -->
+                <article class="card sold-item">
+                    <span class="sold-badge">SOLD</span>
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400" class="card-img" alt="Book">
+                    <div class="card-body">
+                        <p style="font-weight: 600;">Organic Chemistry</p>
+                        <p class="student-name">Sold for $20</p>
+                    </div>
+                </article>
+                <!-- Sold Book 2 -->
+                <article class="card sold-item">
+                    <span class="sold-badge">SOLD</span>
+                    <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400" class="card-img" alt="Book">
+                    <div class="card-body">
+                        <p style="font-weight: 600;">Macroeconomics 101</p>
+                        <p class="student-name">Sold for $15</p>
+                    </div>
+                </article>
+            </div>
+
+            <h3 style="margin-bottom: 25px;">Available Now</h3>
+            <div class="grid">
+                <!-- Book Card 1 -->
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?w=500" class="card-img" alt="Book">
+                    <div class="card-body">
+                        <p class="card-price">$35.00</p>
+                        <h4 class="card-title">Advanced Data Structures & Algorithms</h4>
+                        <div class="student-meta">
+                            <img src="https://i.pravatar.cc/100?u=1" class="student-avatar" alt="User">
+                            <span class="student-name">David Miller</span>
+                            <span class="rating">⭐ 4.9</span>
+                        </div>
+                        <div class="card-comment">
+                            <strong>@Emma:</strong> "Is there any highlighting in this copy?"
+                        </div>
+                    </div>
+                </article>
+                <!-- Book Card 2 -->
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500" class="card-img" alt="Book">
+                    <div class="card-body">
+                        <p class="card-price">$28.00</p>
+                        <h4 class="card-title">Principles of Marketing (14th Ed)</h4>
+                        <div class="student-meta">
+                            <img src="https://i.pravatar.cc/100?u=2" class="student-avatar" alt="User">
+                            <span class="student-name">Sophia Chen</span>
+                            <span class="rating">⭐ 5.0</span>
+                        </div>
+                        <div class="card-comment">
+                            <strong>@Leo:</strong> "Can we meet at the Library for the swap?"
+                        </div>
+                    </div>
+                </article>
+                <!-- Book Card 3 -->
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1535905557558-afc4877a26fc?w=500" class="card-img" alt="Book">
+                    <div class="card-body">
+                        <p class="card-price">$42.00</p>
+                        <h4 class="card-title">Modern Physics: A Strategic Approach</h4>
+                        <div class="student-meta">
+                            <img src="https://i.pravatar.cc/100?u=3" class="student-avatar" alt="User">
+                            <span class="student-name">Mark T.</span>
+                            <span class="rating">⭐ 4.8</span>
+                        </div>
+                        <div class="card-comment">
+                            <strong>@Sarah:</strong> "Includes the lab manual too!"
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. HOUSING SECTION -->
+        <section id="housing" class="container section-padding" data-reveal>
+            <div class="section-title">
+                <h2>🏠 Housing & Roommates</h2>
+                <p>Find your next home or a perfect study partner to live with.</p>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600" class="card-img" alt="Room">
+                    <div class="card-body">
+                        <span class="housing-tag">Private Room</span>
+                        <h4 class="card-title">Cozy Studio 2-min walk from North Campus</h4>
+                        <p class="card-price">$650/mo</p>
+                        <p style="color:var(--text-dim); font-size: 0.9rem; margin-bottom: 15px;">Fully furnished, utilities included. Student-only building.</p>
+                        <button class="btn-buy" style="width:100%; border:1px solid var(--primary); background:none; color:white; padding:10px; border-radius:5px; cursor:pointer;">View Photos</button>
+                    </div>
+                </article>
+
+                <article class="card" style="background: linear-gradient(rgba(59,130,246,0.1), rgba(16,185,129,0.1));">
+                    <div class="card-body" style="text-align: center; padding: 40px 20px;">
+                        <i class="fas fa-users" style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3>Find a Roommate</h3>
+                        <p style="margin: 15px 0; color: var(--text-dim);">Post your preferences and find students with similar study habits.</p>
+                        <a href="#" class="btn-primary">Create Profile</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. LESSONS & TUTORS -->
+        <section id="tutors" class="container section-padding" data-reveal>
+            <div class="section-title text-center">
+                <h2>🎓 Peer Tutors</h2>
+                <p>Master your subjects with help from students who've already aced them.</p>
+            </div>
+            <div class="grid">
+                <article class="card tutor-card">
+                    <img src="https://i.pravatar.cc/150?u=10" alt="Tutor">
+                    <h4>Alex Rivera</h4>
+                    <p class="badge">Mathematics</p>
+                    <p style="margin-bottom: 15px;">Specializing in Calculus II and Linear Algebra. 3rd year Engineering student.</p>
+                    <p class="card-price">$25/hr</p>
+                    <div class="rating">⭐⭐⭐⭐⭐ (42 reviews)</div>
+                </article>
+                <article class="card tutor-card">
+                    <img src="https://i.pravatar.cc/150?u=12" alt="Tutor">
+                    <h4>Elena Gomez</h4>
+                    <p class="badge">Computer Science</p>
+                    <p style="margin-bottom: 15px;">Python, Java, and Web Dev help. I can help with your semester projects!</p>
+                    <p class="card-price">$30/hr</p>
+                    <div class="rating">⭐⭐⭐⭐⭐ (28 reviews)</div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. SERVICES SECTION -->
+        <section id="services" class="container section-padding" data-reveal>
+            <div class="section-title">
+                <h2>🛠 Student Services</h2>
+                <p>From design to moving help, your peers have the skills.</p>
+            </div>
+            <div class="grid">
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1551033406-611cf9a28f67?w=500" class="card-img" alt="Service">
+                    <div class="card-body">
+                        <h4>Code Debugging</h4>
+                        <p style="color:var(--text-dim); margin-top: 10px;">I'll help you find those pesky bugs in your C++ or Java assignments.</p>
+                        <p class="card-price" style="margin-top: 10px;">Starts at $10</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500" class="card-img" alt="Service">
+                    <div class="card-body">
+                        <h4>Poster Design</h4>
+                        <p style="color:var(--text-dim); margin-top: 10px;">Professional posters for your student club or presentation.</p>
+                        <p class="card-price" style="margin-top: 10px;">Starts at $15</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 6. COMMUNITY SECTION -->
+        <section id="community" class="container section-padding" data-reveal>
+            <div class="community-section">
+                <div class="section-title text-center">
+                    <h2>💬 What Students Say</h2>
+                </div>
+                <div class="grid">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right"></i>
+                        <p>"Found all my Year 2 books here for $100. The bookstore wanted $450! This site is a lifesaver."</p>
+                        <div class="student-meta" style="margin-top: 20px;">
+                            <img src="https://i.pravatar.cc/100?u=99" class="student-avatar" alt="User">
+                            <div>
+                                <p style="font-weight: 700;">Jordan K.</p>
+                                <p style="font-size: 0.7rem; color: var(--text-dim);">Economics Major</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right"></i>
+                        <p>"I started tutoring Python here and it's been a great way to earn extra cash between classes."</p>
+                        <div class="student-meta" style="margin-top: 20px;">
+                            <img src="https://i.pravatar.cc/100?u=88" class="student-avatar" alt="User">
+                            <div>
+                                <p style="font-weight: 700;">Amara O.</p>
+                                <p style="font-size: 0.7rem; color: var(--text-dim);">CS Senior</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT SECTION -->
+        <section id="contact" class="container section-padding" data-reveal>
+            <div class="contact-wrapper">
+                <div>
+                    <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: var(--secondary);">Contact Us</span>
+                    <h2 style="font-size: 3rem; margin-bottom: 20px;">Got Questions?</h2>
+                    <p style="color:var(--text-dim); margin-bottom: 30px;">Whether you want to report a seller or suggest a new feature, we're all ears.</p>
+                    <p><i class="fas fa-envelope" style="color:var(--primary)"></i> hello@studenthub.edu</p>
+                    <p><i class="fas fa-phone" style="color:var(--primary)"></i> (555) 123-4567</p>
+                    <button class="btn-outline" style="margin-top: 30px;"><i class="fas fa-comments"></i> Live Chat with Student Admin</button>
+                </div>
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="University Email" required>
+                    <textarea rows="5" placeholder="How can we help you today?"></textarea>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="footer-message">“We are students helping each other to make life easier.”</p>
+            <p style="color: var(--text-dim);">&copy; 2024 StudentHub Marketplace. Made with ❤️ on Campus.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- ANIMATION ON SCROLL ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+        // --- NAVBAR SCROLL EFFECT ---
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.padding = '10px 0';
+                nav.style.background = 'rgba(8, 11, 18, 0.95)';
+            } else {
+                nav.style.padding = '20px 0';
+                nav.style.background = 'rgba(8, 11, 18, 0.8)';
+            }
+        });
+
+        // --- FORM HANDLING (Mock) ---
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you! A student moderator will contact you shortly.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
